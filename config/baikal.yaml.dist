@@ -5,6 +5,11 @@ system:
     cal_enabled: true
     invite_from: 'noreply@localhost'
     dav_auth_type: 'Digest'
+    dav_smtp_enabled: false
+    dav_smtp_host: 'localhost'
+    dav_smtp_port: 587
+    dav_smtp_username: ''
+    dav_smtp_password: ''
     admin_passwordhash: 5fe794627e1f841f8debba065e2c807a
     failed_access_message: 'user %u authentication failure for Baikal'
     auth_realm: BaikalDAV

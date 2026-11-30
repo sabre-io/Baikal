@@ -37,6 +37,11 @@ class Standard extends \Baikal\Model\Config {
         "card_enabled"          => true,
         "cal_enabled"           => true,
         "dav_auth_type"         => "Digest",
+        "dav_smtp_enabled"      => false,
+        "dav_smtp_host"         => "localhost",
+        "dav_smtp_port"         => 587,
+        "dav_smtp_username"     => "",
+        "dav_smtp_password"     => "",
         "admin_passwordhash"    => "",
         "failed_access_message" => "user %u authentication failure for Baikal",
         // While not editable as will change admin & any existing user passwords,
@@ -80,6 +85,31 @@ class Standard extends \Baikal\Model\Config {
             "prop"    => "dav_auth_type",
             "label"   => "WebDAV authentication type",
             "options" => ["Digest", "Basic", "Apache"],
+        ]));
+
+        $oMorpho->add(new \Formal\Element\Checkbox([
+            "prop"  => "dav_smtp_enabled",
+            "label" => "Enable SMTP for invitation emails",
+        ]));
+
+        $oMorpho->add(new \Formal\Element\Text([
+            "prop"  => "dav_smtp_host",
+            "label" => "SMTP server host",
+        ]));
+
+        $oMorpho->add(new \Formal\Element\Text([
+            "prop"  => "dav_smtp_port",
+            "label" => "SMTP server port",
+        ]));
+
+        $oMorpho->add(new \Formal\Element\Text([
+            "prop"  => "dav_smtp_username",
+            "label" => "SMTP username",
+        ]));
+
+        $oMorpho->add(new \Formal\Element\Password([
+            "prop"  => "dav_smtp_password",
+            "label" => "SMTP password",
         ]));
 
         $oMorpho->add(new \Formal\Element\Password([
