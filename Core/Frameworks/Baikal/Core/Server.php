@@ -173,7 +173,20 @@ class Server {
             $this->server->addPlugin(new \Sabre\DAV\Sharing\Plugin());
             $this->server->addPlugin(new \Sabre\CalDAV\SharingPlugin());
             if (isset($config['system']["invite_from"]) && $config['system']["invite_from"] !== "") {
-                $this->server->addPlugin(new \Sabre\CalDAV\Schedule\IMipPlugin($config['system']["invite_from"]));
+                if (!empty($config['system']["dav_smtp_enabled"])) {
+                    $mailer = new \Baikal\Core\Mail\SMTPMailer(
+                        $config['system']["dav_smtp_host"],
+                        $config['system']["dav_smtp_port"],
+                        $config['system']["dav_smtp_username"],
+                        $config['system']["dav_smtp_password"]
+                    );
+                    $this->server->addPlugin(new \Baikal\Core\Mail\CustomIMipPlugin(
+                        $mailer,
+                        $config['system']["invite_from"]
+                    ));
+                } else {
+                    $this->server->addPlugin(new \Sabre\CalDAV\Schedule\IMipPlugin($config['system']["invite_from"]));
+                }
             }
         }
         if ($this->enableCardDAV) {
