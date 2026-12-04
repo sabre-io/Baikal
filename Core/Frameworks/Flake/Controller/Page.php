@@ -92,6 +92,7 @@ class Page extends \Flake\Core\Render\Container {
         $aRenderedBlocks["pagemetakeywords"] = $this->getMetaKeywords();
         $aRenderedBlocks["pagemetadescription"] = $this->getMetaDescription();
         $aRenderedBlocks["baseurl"] = $this->getBaseUrl();
+        $aRenderedBlocks["baikalversion"] = BAIKAL_VERSION;
 
         $oTemplate = new \Flake\Core\Template($this->sTemplatePath);
         $sHtml = $oTemplate->parse(
