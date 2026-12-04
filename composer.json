@@ -8,9 +8,9 @@
     "require": {
         "php"                     : "^8.2",
         "sabre/dav"               : "~4.7.1",
-        "twig/twig"               : "~3.27.1",
-        "symfony/yaml"            : "~7.4.8",
-        "twbs/bootstrap"          : "~5.3.8",
+        "twig/twig"               : "~3.31.1",
+        "symfony/yaml"            : "~7.4.25",
+        "twbs/bootstrap"          : "~5.3.9",
         "fortawesome/font-awesome": "~7.3.1",
         "components/jquery"       : "~4.0.0",
         "ext-dom"                 : "*",
@@ -18,9 +18,9 @@
         "ext-zlib"                : "*"
     },
     "require-dev" : {
-        "friendsofphp/php-cs-fixer": "3.89.2",
-        "phpstan/phpstan": "2.1.53",
-        "phpstan/phpstan-deprecation-rules": "2.0.4"
+        "friendsofphp/php-cs-fixer": "3.95.33",
+        "phpstan/phpstan": "2.4.0",
+        "phpstan/phpstan-deprecation-rules": "2.0.7"
     },
     "replace" : {
         "jeromeschneider/baikal" : "self.version"

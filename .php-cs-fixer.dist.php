@@ -18,6 +18,7 @@ $config->setRules([
     'fully_qualified_strict_types' => false,
     'no_superfluous_phpdoc_tags' => false,
     'no_unneeded_control_parentheses' => false,
+    'no_useless_else' => false,
     'phpdoc_align' => false,
     'single_line_comment_style' => false,
     'single_line_comment_spacing' => false,
