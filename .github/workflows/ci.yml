@@ -6,6 +6,9 @@ on:
       - release/*
   pull_request:
 
+env:
+  COMPOSER_NO_BLOCKING: 1
+
 jobs:
   code-analysis:
     name: Code Analysis (PHP ${{ matrix.php-versions }})
