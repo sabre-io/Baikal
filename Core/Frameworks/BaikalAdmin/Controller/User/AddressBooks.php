@@ -200,14 +200,6 @@ class AddressBooks extends \Flake\Core\Controller {
         ]) . "#message";
     }
 
-    function linkDeleteConfirm(\Baikal\Model\AddressBook $oModel) {
-        return self::buildRoute([
-            "user"    => $this->currentUserId(),
-            "delete"  => $oModel->get("id"),
-            "confirm" => 1,
-        ]) . "#message";
-    }
-
     protected function actionDeleteRequested() {
         $aParams = $this->getParams();
         if (array_key_exists("delete", $aParams) && intval($aParams["delete"]) > 0) {
@@ -222,12 +214,7 @@ class AddressBooks extends \Flake\Core\Controller {
             return false;
         }
 
-        $aParams = $this->getParams();
-        if (array_key_exists("confirm", $aParams) && intval($aParams["confirm"]) > 0) {
-            return true;
-        }
-
-        return false;
+        return intval(\Flake\Util\Tools::POST("confirm")) === 1;
     }
 
     protected function actionDelete() {
@@ -252,7 +239,7 @@ class AddressBooks extends \Flake\Core\Controller {
             $this->aMessages[] = \Formal\Core\Message::warningConfirmMessage(
                 "Check twice, you're about to delete " . htmlspecialchars($oModel->label()) . "</strong> from the database !",
                 "<p>You are about to delete a contact book and all it's visiting cards. This operation cannot be undone.</p><p>So, now that you know all that, what shall we do ?</p>",
-                $this->linkDeleteConfirm($oModel),
+                $this->linkDelete($oModel),
                 "Delete <strong><i class='" . $oModel->icon() . " icon-white'></i> " . htmlspecialchars($oModel->label()) . "</strong>",
                 $this->linkHome()
             );

@@ -44,9 +44,6 @@ class Users extends \Flake\Core\Route {
             "delete" => [
                 "required" => false,
             ],
-            "confirm" => [
-                "required" => false,
-            ],
         ];
     }
 }

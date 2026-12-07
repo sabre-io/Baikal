@@ -143,13 +143,7 @@ class Users extends \Flake\Core\Controller {
             return false;
         }
 
-        $aParams = $this->getParams();
-
-        if (array_key_exists("confirm", $aParams) && intval($aParams["confirm"]) === 1) {
-            return true;
-        }
-
-        return false;
+        return intval(\Flake\Util\Tools::POST("confirm")) === 1;
     }
 
     protected function actionDelete() {
@@ -175,7 +169,7 @@ class Users extends \Flake\Core\Controller {
             $this->aMessages[] = \Formal\Core\Message::warningConfirmMessage(
                 "Check twice, you're about to delete " . htmlspecialchars($oUser->label()) . "</strong> from the database !",
                 "<p>You are about to delete a user and all it's calendars / contacts. This operation cannot be undone.</p><p>So, now that you know all that, what shall we do ?</p>",
-                $this->linkDeleteConfirm($oUser),
+                $this->linkDelete($oUser),
                 "Delete <strong><i class='" . $oUser->icon() . " icon-white'></i> " . htmlspecialchars($oUser->label()) . "</strong>",
                 $this->link()
             );
@@ -225,13 +219,6 @@ class Users extends \Flake\Core\Controller {
     static function linkDelete(\Baikal\Model\User $user) {
         return self::buildRoute([
             "delete" => $user->get("id"),
-        ]) . "#message";
-    }
-
-    static function linkDeleteConfirm(\Baikal\Model\User $user) {
-        return self::buildRoute([
-            "delete"  => $user->get("id"),
-            "confirm" => 1,
         ]) . "#message";
     }
 
