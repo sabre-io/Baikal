@@ -59,8 +59,6 @@ class Login extends \Flake\Core\Controller {
             );
         }
 
-        $sPassword = htmlspecialchars(\Flake\Util\Tools::POST("password"));
-
         if (trim($sLogin) === "") {
             $sLogin = "admin";
         }
@@ -70,7 +68,6 @@ class Login extends \Flake\Core\Controller {
         $oView->setData("actionurl", $sActionUrl);
         $oView->setData("submittedflagname", $sSubmittedFlagName);
         $oView->setData("login", $sLogin);
-        $oView->setData("password", $sPassword);
 
         return $oView->render();
     }
