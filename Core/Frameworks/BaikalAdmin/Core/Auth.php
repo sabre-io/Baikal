@@ -57,6 +57,8 @@ class Auth {
         }
         $sPassHash = self::hashAdminPassword($sPass, $config['system']['auth_realm']);
         if ($sUser === "admin" && $sPassHash === $config['system']['admin_passwordhash']) {
+            session_regenerate_id(true);
+            $_SESSION["CSRF_TOKEN"] = bin2hex(random_bytes(20));
             $_SESSION["baikaladminauth"] = md5($config['system']['admin_passwordhash']);
 
             return true;
@@ -66,7 +68,8 @@ class Auth {
     }
 
     static function unAuthenticate() {
-        unset($_SESSION["baikaladminauth"]);
+        $_SESSION = [];
+        session_regenerate_id(true);
     }
 
     static function hashAdminPassword($sPassword, $sAuthRealm) {
