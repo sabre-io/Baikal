@@ -48,9 +48,6 @@ class AddressBooks extends \Flake\Core\Route {
             "delete" => [
                 "required" => false,
             ],
-            "confirm" => [
-                "required" => false,
-            ],
         ];
     }
 }

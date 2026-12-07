@@ -100,7 +100,8 @@ def test_addressbook_delete(browser: mechanicalsoup.StatefulBrowser, backend: Ba
 
     navigate_to_user_addressbooks(browser)
     find_and_follow_row_link(browser, "test address book", "delete")
-    follow_link_containing(browser, "delete test address book")
+    browser.select_form("#message form")
+    browser.submit_selected()
     follow_meta_redirect(browser)
 
     page = browser.get_current_page()

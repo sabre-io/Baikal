@@ -111,8 +111,21 @@ def test_user_delete(browser: mechanicalsoup.StatefulBrowser, backend: Backend):
     create_test_user(browser)
 
     find_and_follow_row_link(browser, "testuser", "delete")
-    follow_link_containing(browser, "delete testuser")
+    browser.select_form("#message form")
+    browser.submit_selected()
     follow_meta_redirect(browser)
 
     page = browser.get_current_page()
     assert "testuser" not in page.text
+
+def test_user_delete_needs_form_submission(browser: mechanicalsoup.StatefulBrowser, backend: Backend):
+    backend.install(browser)
+    create_test_user(browser)
+
+    find_and_follow_row_link(browser, "testuser", "delete")
+    browser.open_relative(browser.get_current_page().select_one("#message form")["action"])
+    follow_meta_redirect(browser)
+    follow_link_containing(browser, "users and resources")
+
+    page = browser.get_current_page()
+    assert "testuser" in page.text
