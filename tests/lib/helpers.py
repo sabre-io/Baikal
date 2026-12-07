@@ -105,3 +105,11 @@ def assert_upgrade(browser: mechanicalsoup.StatefulBrowser):
     assert "baïkal has been successfully upgraded" in page.text.lower()
     browser.follow_link(text="Access the Baïkal admin")
     assert_dashboard(browser)
+
+def dav_request(method: str, path: str, username: str, password: str, body: str = ""):
+    import requests
+    from urllib.parse import quote
+    return requests.request(
+        method, urljoin(BASE_URL, "dav.php/" + quote(path)),
+        auth=requests.auth.HTTPDigestAuth(username, password),
+        headers={"Content-Type": "application/xml"}, data=body.encode("utf-8"))
