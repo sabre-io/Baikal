@@ -3,6 +3,7 @@ from lib.backends import Backend
 from lib.helpers import (
     setup_admin_password,
     follow_link_containing, find_and_follow_row_link,
+    dav_request,
 )
 
 XSS_PAYLOAD = '<script>alert("xss")</script>'
@@ -139,3 +140,34 @@ def test_settings_sqlite_path_xss_is_escaped(browser: mechanicalsoup.StatefulBro
     page = browser.get_current_page()
     assert "not writable" in page.text.lower()
     assert_payload_escaped(browser, "sqlite path validation error in settings")
+
+DAV_URI = 'cal"x<y>&z'
+
+def assert_setup_info_contains(browser: mechanicalsoup.StatefulBrowser, uri):
+    contents = [span["data-bs-content"] for span in browser.get_current_page().select("span.popover-hover")]
+    assert any(uri in c for c in contents), f"URI '{uri}' was not HTML-escaped in the setup info"
+
+def test_calendar_uri_is_escaped(browser: mechanicalsoup.StatefulBrowser, backend: Backend):
+    backend.install(browser)
+    create_test_user(browser, username="davuser")
+
+    body = ('<c:mkcalendar xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:set><d:prop>'
+            '<d:displayname>Planning</d:displayname></d:prop></d:set></c:mkcalendar>')
+    resp = dav_request("MKCALENDAR", f"calendars/davuser/{DAV_URI}/", "davuser", "password123", body)
+    assert resp.status_code == 201, f"MKCALENDAR failed: {resp.status_code} {resp.text}"
+
+    navigate_to_user_calendars(browser, "davuser")
+    assert_setup_info_contains(browser, f"/calendars/davuser/{DAV_URI}/")
+
+def test_addressbook_uri_is_escaped(browser: mechanicalsoup.StatefulBrowser, backend: Backend):
+    backend.install(browser)
+    create_test_user(browser, username="davuser")
+
+    body = ('<d:mkcol xmlns:d="DAV:" xmlns:card="urn:ietf:params:xml:ns:carddav"><d:set><d:prop>'
+            '<d:resourcetype><d:collection/><card:addressbook/></d:resourcetype>'
+            '<d:displayname>Planning</d:displayname></d:prop></d:set></d:mkcol>')
+    resp = dav_request("MKCOL", f"addressbooks/davuser/{DAV_URI}/", "davuser", "password123", body)
+    assert resp.status_code == 201, f"MKCOL failed: {resp.status_code} {resp.text}"
+
+    navigate_to_user_addressbooks(browser, "davuser")
+    assert_setup_info_contains(browser, f"/addressbooks/davuser/{DAV_URI}/")
