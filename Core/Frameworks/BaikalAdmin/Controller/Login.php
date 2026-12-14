@@ -45,6 +45,8 @@ class Login extends \Flake\Core\Controller {
             $config = Yaml::parseFile(PROJECT_PATH_CONFIG . "baikal.yaml");
             if (isset($config['system']["failed_access_message"]) && $config['system']["failed_access_message"] !== "") {
                 $log_msg = str_replace("%u", $sLogin, $config['system']["failed_access_message"]);
+                $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+                $log_msg = str_replace("%ip", $ip, $log_msg);
                 error_log($log_msg, 4);
             }
             $sMessage = \Formal\Core\Message::error(
