@@ -8,7 +8,7 @@
     "require": {
         "php"                     : "^8.2",
         "sabre/dav"               : "~4.7.1",
-        "twig/twig"               : "~3.31.1",
+        "twig/twig"               : "~3.3",
         "symfony/yaml"            : "~7.4.25",
         "twbs/bootstrap"          : "~5.3.9",
         "fortawesome/font-awesome": "~7.3.1",
